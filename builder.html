@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Experiencia - Explorador Cultural Guanajuato</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Satisfy&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <h2 class="brand-text mb-0">Explorador Cultural Guanajuato</h2>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#communities">Municipios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="builder.html">Crear Experiencia</a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <span class="nav-link">Experiencias Seleccionadas (<span id="experience-count">0</span>)</span>
+                    <button class="btn btn-outline-primary btn-sm me-2" onclick="saveRoute()">Guardar Ruta</button>
+                    <button class="btn btn-outline-danger btn-sm" onclick="clearAll()">Limpiar Todo</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Builder Header -->
+    <section class="builder-header py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="builder-title">Crea tu Experiencia Personalizada</h1>
+                    <p class="builder-subtitle">Crea tu viaje cultural perfecto por Guanajuato</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Panel Layout -->
+    <section class="builder-main">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Left Panel - Experience Browser -->
+                <div class="col-lg-6 builder-left-panel">
+                    <div class="panel-content">
+                        <!-- Search & Filters -->
+                        <div class="search-filters mb-4">
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Buscar experiencias..." id="searchInput">
+                                        <button class="btn btn-outline-secondary" type="button">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <select class="form-select" id="communityFilter">
+                                        <option value="">Todos los Municipios</option>
+                                        <option value="san-miguel">San Miguel de Allende</option>
+                                        <option value="dolores">Dolores Hidalgo</option>
+                                        <option value="acambaro">Acámbaro</option>
+                                        <option value="valle-santiago">Valle de Santiago</option>
+                                        <option value="yuriria">Yuriria</option>
+                                        <option value="atarjea">Atarjea</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-select" id="categoryFilter">
+                                        <option value="">Todas las Categorías</option>
+                                        <option value="gastronomy">Gastronomía</option>
+                                        <option value="artisan">Artesanías</option>
+                                        <option value="traditions">Tradiciones</option>
+                                        <option value="nature">Naturaleza</option>
+                                        <option value="festivals">Festivales</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select class="form-select" id="durationFilter">
+                                        <option value="">Cualquier Duración</option>
+                                        <option value="half-day">Medio día</option>
+                                        <option value="full-day">Día completo</option>
+                                        <option value="multi-day">Múltiples días</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-select" id="priceFilter">
+                                        <option value="">Cualquier Precio</option>
+                                        <option value="$">$ Económico</option>
+                                        <option value="$$">$$ Moderado</option>
+                                        <option value="$$$">$$$ Premium</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience Categories -->
+                        <div class="experience-categories">
+                            <div class="category-section">
+                                <h5 class="category-title">
+                                    <i class="fas fa-utensils category-icon"></i>
+                                    Experiencias Gastronómicas
+                                    <button class="btn btn-link btn-sm float-end" onclick="toggleCategory('gastronomy')">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </h5>
+                                <div class="category-content" id="gastronomy-content">
+                                    <div class="experience-item">
+                                        <div class="experience-mini-card">
+                                            <div class="mini-image"></div>
+                                            <div class="mini-content">
+                                                <h6>Degustación de Mole Tradicional</h6>
+                                                <p class="mini-meta">Dolores Hidalgo • 2h • 6 personas</p>
+                                                <button class="btn btn-primary btn-sm" onclick="addExperience(1)">+ Agregar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="experience-item">
+                                        <div class="experience-mini-card">
+                                            <div class="mini-image"></div>
+                                            <div class="mini-content">
+                                                <h6>Taller de Cerámica Talavera</h6>
+                                                <p class="mini-meta">San Miguel • 2h • 4 personas</p>
+                                                <button class="btn btn-primary btn-sm" onclick="addExperience(2)">+ Agregar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="category-section">
+                                <h5 class="category-title">
+                                    <i class="fas fa-palette category-icon"></i>
+                                    Artesanías
+                                    <button class="btn btn-link btn-sm float-end" onclick="toggleCategory('artisan')">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </h5>
+                                <div class="category-content" id="artisan-content">
+                                    <div class="experience-item">
+                                        <div class="experience-mini-card">
+                                            <div class="mini-image"></div>
+                                            <div class="mini-content">
+                                                <h6>Taller de Cerámica Talavera</h6>
+                                                <p class="mini-meta">San Miguel • 2h • 4 personas</p>
+                                                <button class="btn btn-primary btn-sm" onclick="addExperience(3)">+ Agregar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="experience-item">
+                                        <div class="experience-mini-card">
+                                            <div class="mini-image"></div>
+                                            <div class="mini-content">
+                                                <h6>Recorrido Natural</h6>
+                                                <p class="mini-meta">Atarjea • 4h • 10 personas</p>
+                                                <button class="btn btn-primary btn-sm" onclick="addExperience(4)">+ Agregar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="category-section">
+                                <h5 class="category-title">
+                                    <i class="fas fa-mask category-icon"></i>
+                                    Tradiciones y Cultura
+                                    <button class="btn btn-link btn-sm float-end" onclick="toggleCategory('traditions')">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </h5>
+                                <div class="category-content" id="traditions-content">
+                                    <div class="experience-item">
+                                        <div class="experience-mini-card">
+                                            <div class="mini-image"></div>
+                                            <div class="mini-content">
+                                                <h6>Recorrido Histórico</h6>
+                                                <p class="mini-meta">San Miguel • 3h • 12 personas</p>
+                                                <button class="btn btn-primary btn-sm" onclick="addExperience(5)">+ Agregar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="experience-item">
+                                        <div class="experience-mini-card">
+                                            <div class="mini-image"></div>
+                                            <div class="mini-content">
+                                                <h6>Visita Cultural</h6>
+                                                <p class="mini-meta">Dolores Hidalgo • 2h • 8 personas</p>
+                                                <button class="btn btn-primary btn-sm" onclick="addExperience(6)">+ Add</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Your Custom Experience -->
+                <div class="col-lg-6 builder-right-panel">
+                    <div class="panel-content">
+                        <div class="custom-experience-header">
+                            <h4>Tu Experiencia Personalizada</h4>
+                            <div class="view-toggle">
+                                <button class="btn btn-outline-secondary btn-sm active" onclick="switchView('timeline')">
+                                    <i class="fas fa-list"></i> Cronología
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="switchView('map')">
+                                    <i class="fas fa-map"></i> Mapa
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="empty-state" id="empty-state">
+                            <div class="empty-content">
+                                <i class="fas fa-route empty-icon"></i>
+                                <h5>Comienza a Crear tu Viaje</h5>
+                                <p>Selecciona experiencias del panel izquierdo para crear tu aventura cultural personalizada</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline View -->
+                        <div class="timeline-view" id="timeline-view" style="display: none;">
+                            <div class="experience-timeline" id="experience-timeline">
+                                <!-- Dynamic content will be added here -->
+                            </div>
+                        </div>
+
+                        <!-- Map View -->
+                        <div class="map-view" id="map-view" style="display: none;">
+                            <div class="map-placeholder">
+                                <div class="placeholder-image"></div>
+                                <p class="text-center mt-2">Mapa Interactivo de Ruta</p>
+                            </div>
+                        </div>
+
+                        <!-- Summary Card -->
+                        <div class="summary-card" id="summary-card" style="display: none;">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Resumen del Viaje</h6>
+                                    <div class="summary-row">
+                                        <span>Duración Total:</span>
+                                        <span id="total-duration">0 horas</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span>Municipios:</span>
+                                        <span id="communities-count">0</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span>Costo Estimado:</span>
+                                        <span id="estimated-cost">$0</span>
+                                    </div>
+                                    <div class="summary-actions mt-3">
+                                        <button class="btn btn-outline-primary btn-sm me-2">
+                                            <i class="fas fa-download"></i> Descargar
+                                        </button>
+                                        <button class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-share"></i> Compartir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Explorador Cultural Guanajuato</h5>
+                    <p>Conectando viajeros con los municipios históricos de Guanajuato</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-icons mb-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <p>&copy; 2024 Explorador Cultural Guanajuato</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/builder.js"></script>
+</body>
+</html>
